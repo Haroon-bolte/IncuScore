@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IncuScore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>IncuScore</h1>
+                    <span>Credit Scoring & Digital Lending Platform</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn" data-view="dashboard">Dashboard</button>
+                    <button class="nav-btn" data-view="assessment">New Assessment</button>
+                    <button class="nav-btn" data-view="lending">Digital Lending</button>
+                    <button class="nav-btn" data-view="analytics">Analytics</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Dashboard View -->
+        <div id="dashboard" class="view active">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Dashboard Overview</h2>
+                    <p>Comprehensive view of NBCFDC beneficiary portfolio and lending activities</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-content">
+                            <h3 id="totalBeneficiaries">68,743</h3>
+                            <p>Total Beneficiaries</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">✅</div>
+                        <div class="metric-content">
+                            <h3 id="loansApproved">47,892</h3>
+                            <p>Loans Approved</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-content">
+                            <h3 id="totalDisbursed">₹13,797 Cr</h3>
+                            <p>Total Disbursed</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📈</div>
+                        <div class="metric-content">
+                            <h3 id="defaultRate">8.2%</h3>
+                            <p>Default Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn--primary" data-view="assessment">
+                            🆕 New Assessment
+                        </button>
+                        <button class="btn btn--secondary" data-view="analytics">
+                            📊 View Reports
+                        </button>
+                        <button class="btn btn--secondary" data-view="lending">
+                            🚀 Digital Lending
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-row">
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <h4>Risk Band Distribution</h4>
+                            <canvas id="riskBandChart"></canvas>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <h4>Monthly Approvals Trend</h4>
+                            <canvas id="approvalTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment View -->
+        <div id="assessment" class="view">
+            <div class="container">
+                <div class="assessment-header">
+                    <h2>Beneficiary Credit Assessment</h2>
+                    <p>Complete evaluation for credit scoring and risk analysis</p>
+                </div>
+
+                <!-- Assessment Form -->
+                <div class="assessment-form">
+                    <div class="form-progress">
+                        <div class="progress-step active" data-step="1">Personal Info</div>
+                        <div class="progress-step" data-step="2">Loan History</div>
+                        <div class="progress-step" data-step="3">Consumption Data</div>
+                        <div class="progress-step" data-step="4">Review & Score</div>
+                    </div>
+
+                    <form id="assessmentForm">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" data-step="1">
+                            <h3>Personal Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Aadhar Number *</label>
+                                    <input type="text" class="form-control" name="aadhar" placeholder="xxxx-xxxx-xxxx" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Age *</label>
+                                    <input type="number" class="form-control" name="age" min="18" max="65" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">State *</label>
+                                    <select class="form-control" name="state" required>
+                                        <option value="">Select State</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Bihar">Bihar</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Odisha">Odisha</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Business Type *</label>
+                                <select class="form-control" name="businessType" required>
+                                    <option value="">Select Business Type</option>
+                                    <option value="Tailoring Shop">Tailoring Shop</option>
+                                    <option value="Grocery Store">Grocery Store</option>
+                                    <option value="Auto Repair">Auto Repair</option>
+                                    <option value="Beauty Parlor">Beauty Parlor</option>
+                                    <option value="Tea Stall">Tea Stall</option>
+                                    <option value="Manufacturing">Small Manufacturing</option>
+                                    <option value="Transportation">Transportation</option>
+                                    <option value="Agriculture">Agriculture Related</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Loan History -->
+                        <div class="form-step" data-step="2">
+                            <h3>Loan History & Business Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Number of Previous Loans</label>
+                                    <input type="number" class="form-control" name="previousLoans" min="0" max="10">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Total Amount Borrowed (₹)</label>
+                                    <input type="number" class="form-control" name="totalBorrowed" min="0">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Monthly Income (₹) *</label>
+                                    <input type="number" class="form-control" name="monthlyIncome" min="5000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Business Vintage (Years)</label>
+                                    <input type="number" class="form-control" name="businessVintage" min="0" max="50">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Repayment History</label>
+                                <select class="form-control" name="repaymentHistory">
+                                    <option value="">Select Repayment History</option>
+                                    <option value="excellent">Excellent (No delays)</option>
+                                    <option value="good">Good (1-2 delays)</option>
+                                    <option value="average">Average (3-5 delays)</option>
+                                    <option value="poor">Poor (6+ delays)</option>
+                                    <option value="new">New Borrower</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Consumption Data -->
+                        <div class="form-step" data-step="3">
+                            <h3>Consumption Pattern Analysis</h3>
+                            <div class="consumption-section">
+                                <h4>📊 Upload Consumption Data</h4>
+                                <p>Upload bills and documents to analyze consumption patterns for income validation</p>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Monthly Electricity Usage (Units)</label>
+                                        <input type="number" class="form-control" name="electricityUsage" min="0">
+                                        <small>Average monthly electricity consumption</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Monthly Mobile Recharges (₹)</label>
+                                        <input type="number" class="form-control" name="mobileRecharges" min="0">
+                                        <small>Total monthly mobile recharge amount</small>
+                                    </div>
+                                </div>
+
+                                <div class="file-upload-section">
+                                    <div class="upload-item">
+                                        <label class="form-label">Electricity Bills (Last 3 months)</label>
+                                        <div class="file-upload-area" data-file-type="electricity">
+                                            <p>📄 Drag & drop files here or click to browse</p>
+                                            <input type="file" accept=".pdf,.jpg,.png" multiple style="display: none;">
+                                        </div>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label class="form-label">Mobile Recharge History</label>
+                                        <div class="file-upload-area" data-file-type="mobile">
+                                            <p>📱 Upload mobile bill or recharge history</p>
+                                            <input type="file" accept=".pdf,.jpg,.png" multiple style="display: none;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Review & Score -->
+                        <div class="form-step" data-step="4">
+                            <h3>Assessment Review & Credit Score</h3>
+                            <div id="scoreResults" class="score-results">
+                                <!-- Score results will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Form Navigation -->
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn--outline" id="prevStep" style="display: none;">Previous</button>
+                            <button type="button" class="btn btn--primary" id="nextStep">Next</button>
+                            <button type="submit" class="btn btn--primary" id="submitAssessment" style="display: none;">Complete Assessment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital Lending View -->
+        <div id="lending" class="view">
+            <div class="container">
+                <div class="lending-header">
+                    <h2>Digital Lending Module</h2>
+                    <p>Fast-track loan processing for pre-qualified beneficiaries</p>
+                </div>
+
+                <!-- Pre-qualified Beneficiaries -->
+                <div class="prequalified-section">
+                    <h3>Pre-qualified Beneficiaries</h3>
+                    <div class="beneficiary-list" id="prequalifiedList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Loan Application Form -->
+                <div class="loan-application" id="loanApplication" style="display: none;">
+                    <h3>Digital Loan Application</h3>
+                    <div class="applicant-info" id="applicantInfo">
+                        <!-- Populated dynamically -->
+                    </div>
+                    <form id="loanForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Requested Loan Amount (₹)</label>
+                                <input type="number" class="form-control" id="requestedAmount" name="amount" required>
+                                <small>Maximum eligible: <span id="maxEligible"></span></small>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Loan Purpose</label>
+                                <select class="form-control" name="purpose" required>
+                                    <option value="">Select Purpose</option>
+                                    <option value="business-expansion">Business Expansion</option>
+                                    <option value="equipment">Equipment Purchase</option>
+                                    <option value="working-capital">Working Capital</option>
+                                    <option value="stock">Stock Purchase</option>
+                                    <option value="infrastructure">Infrastructure</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="loan-terms" id="loanTerms">
+                            <!-- Loan terms will be populated -->
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Submit Loan Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics View -->
+        <div id="analytics" class="view">
+            <div class="container">
+                <div class="analytics-header">
+                    <h2>Portfolio Analytics & Reports</h2>
+                    <p>Comprehensive analysis of lending portfolio and risk metrics</p>
+                </div>
+
+                <!-- Analytics Cards -->
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Portfolio Health</h4>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="portfolioHealthChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Score Distribution</h4>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="scoreDistributionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Business Type Analysis</h4>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="businessTypeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>State-wise Distribution</h4>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="stateDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Reports -->
+                <div class="reports-section">
+                    <h3>Detailed Beneficiary Analysis</h3>
+                    <div class="table-container">
+                        <table class="data-table" id="beneficiaryTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>State</th>
+                                    <th>Business</th>
+                                    <th>Credit Score</th>
+                                    <th>Risk Band</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="beneficiaryTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="scoreDetailModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Credit Score Breakdown</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="scoreDetailContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div id="loanApprovalModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Loan Application Status</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="loanApprovalContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
